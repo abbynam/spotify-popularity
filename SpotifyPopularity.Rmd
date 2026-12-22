@@ -1,0 +1,84 @@
+---
+title: "Spotify Popularity"
+author: "Abby Nam"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+
+library(tidyverse)
+library(skimr)
+```
+
+## Spotify Popularity Project
+
+```{r import-data}
+music <- read_csv("https://ml4ds.com/files/spotify_tracks.csv") |>
+  distinct(track_id, .keep_all = TRUE) |>          # one row per track
+  mutate(duration_min = duration_ms / 60000)
+```
+
+```         
+# 1. Research Objective
+
+How effectively can musical characteristics
+predict Spotify track popularity?
+
+Do nonlinear and regularized regression
+methods improve predictive performance
+over traditional linear regression?
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+dim(music)
+glimpse(music)
+skim(music)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+````         
+# 3. Initial Data Quality Assessment
+
+```{r}
+# Missing values
+colSums(is.na(music))
+
+# Duplicate rows
+sum(duplicated(music))
+
+# Number of unique tracks
+n_distinct(music$track_id)
+```
+
+# 4. Initial Observations
+
+Record initial findings and questions here.
+```
+````
+
+## **4. Questions to write down today**
+
+Don't answer these yet. Just record them as hypotheses to investigate.
+
+1.  Is popularity approximately normally distributed, or heavily skewed?
+
+2.  Are some audio features strongly correlated with one another?
+
+3.  Does popularity have a linear relationship with energy or danceability?
+
+4.  Are there differences in popularity across genres?
+
+5.  Do some features appear to have nonlinear relationships with popularity?
+
+These questions will guide your EDA tomorrow.
